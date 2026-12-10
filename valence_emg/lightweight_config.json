@@ -1,0 +1,36 @@
+{
+    "architecture": "lightweight_cnn",
+    "model": {
+        "input_shape": [
+            4,
+            257,
+            9
+        ],
+        "num_classes": 2,
+        "drop_prob": 0.3
+    },
+    "training": {
+        "seed": 42,
+        "num_epochs": 100,
+        "batch_size": 16,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0001,
+        "optimizer": "Adam",
+        "loss_function": "CrossEntropyLoss",
+        "class_weighting": false,
+        "drop_prob": 0.3,
+        "scheduler": null,
+        "early_stopping": false,
+        "checkpoint_metric": "val_loss",
+        "checkpoint_mode": "min",
+        "primary_comparison_metric": "balanced_accuracy"
+    },
+    "trainable_parameters": 24082,
+    "normalization_methods": [
+        "max_abs",
+        "resting_rms",
+        "neutral_rms"
+    ],
+    "n_folds": 5,
+    "test_used_for_model_selection": false
+}

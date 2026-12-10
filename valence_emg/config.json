@@ -1,0 +1,82 @@
+{
+    "model": {
+        "input_shape": [
+            4,
+            257,
+            9
+        ],
+        "num_classes": 2,
+        "drop_prob": 0.3
+    },
+    "training": {
+        "seed": 42,
+        "num_epochs": 100,
+        "batch_size": 16,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0001,
+        "optimizer": "Adam",
+        "loss_function": "CrossEntropyLoss",
+        "class_weighting": false,
+        "drop_prob": 0.3,
+        "scheduler": null,
+        "early_stopping": false,
+        "checkpoint_metric": "val_loss",
+        "checkpoint_mode": "min",
+        "primary_comparison_metric": "balanced_accuracy"
+    },
+    "dataset": {
+        "normalization_methods": [
+            "max_abs",
+            "resting_rms",
+            "neutral_rms"
+        ],
+        "muscle_names": [
+            "zygo",
+            "orbi",
+            "front",
+            "corr"
+        ],
+        "input_shape": [
+            4,
+            257,
+            9
+        ],
+        "n_classes": 2,
+        "class_names": {
+            "0": "Negative",
+            "1": "Positive"
+        },
+        "n_development_participants": 30,
+        "n_test_participants": 8,
+        "n_development_windows": 9617,
+        "n_folds": 5,
+        "split_strategy": "participant_independent",
+        "relative_data_path": "data/processed_data/time_frequency"
+    },
+    "dataloader": {
+        "batch_size": 16,
+        "num_workers": 0,
+        "seed": 42,
+        "drop_last": false
+    },
+    "evaluation": {
+        "checkpoint_metric": "val_loss",
+        "primary_comparison_metric": "balanced_accuracy",
+        "metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "macro_f1",
+            "precision",
+            "recall",
+            "specificity",
+            "roc_auc"
+        ],
+        "test_during_cross_validation": false
+    },
+    "environment": {
+        "torch_version": "2.15.0",
+        "numpy_version": "2.3.5",
+        "pandas_version": "2.3.3",
+        "sklearn_version": "1.7.2"
+    }
+}
